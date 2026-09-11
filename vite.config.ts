@@ -1,6 +1,7 @@
 import { wayfinder } from '@laravel/vite-plugin-wayfinder';
 import tailwindcss from '@tailwindcss/vite';
 import vue from '@vitejs/plugin-vue';
+import inertia from '@inertiajs/vite';
 import laravel from 'laravel-vite-plugin';
 import { defineConfig } from 'vite';
 import ui from '@nuxt/ui/vite';
@@ -10,8 +11,14 @@ export default defineConfig({
   plugins: [
     laravel({
       input: ['resources/js/app.ts'],
-      ssr: 'resources/js/ssr.ts',
       refresh: true,
+    }),
+    inertia({
+      ssr: {
+        cluster: true,
+        host: '127.0.0.1',
+        port: 13714,
+      },
     }),
     tailwindcss(),
     wayfinder({
@@ -34,7 +41,7 @@ export default defineConfig({
         colors: {
           primary: 'green',
           neutral: 'zinc'
-        }
+        },
       },
       autoImport: {
         vueTemplate: true,
