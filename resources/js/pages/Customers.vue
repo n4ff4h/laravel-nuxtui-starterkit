@@ -5,7 +5,7 @@
   import { useFetch } from '@vueuse/core'
   import { upperFirst } from 'scule'
   import { h, ref, resolveComponent, useTemplateRef, watch } from 'vue'
-  import type { User } from '../types'
+  import type { User } from '@/types'
 
   defineOptions({ layout: Layout })
 

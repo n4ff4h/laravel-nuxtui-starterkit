@@ -1,7 +1,6 @@
 <script setup lang="ts">
   import { confirm, enable } from '@/routes/two-factor'
   import { Form } from '@inertiajs/vue3'
-  import { Loader2 } from 'lucide-vue-next'
 
   const props = defineProps<{
     requiresConfirmation: boolean
@@ -87,8 +86,8 @@
     <template #title>
       <div class="mt-4 flex flex-col items-center justify-center gap-2 text-center sm:text-left">
         <UAvatar icon="i-lucide-scan-line" size="2xl" />
-        <h2 class="font-semibold text-highlighted">{{ modalConfig.title }}</h2>
-        <p class="mt-1 text-center text-sm text-muted">{{ modalConfig.description }}</p>
+        <h2 class="text-highlighted font-semibold">{{ modalConfig.title }}</h2>
+        <p class="text-muted mt-1 text-center text-sm">{{ modalConfig.description }}</p>
       </div>
     </template>
 
@@ -98,14 +97,14 @@
           <AlertError v-if="errors?.length" :errors="errors" />
           <template v-else>
             <div class="relative mx-auto flex max-w-md items-center overflow-hidden">
-              <div class="relative mx-auto aspect-square w-64 overflow-hidden rounded-lg border border-muted">
+              <div class="border-muted relative mx-auto aspect-square w-64 overflow-hidden rounded-lg border">
                 <div
                   v-if="!qrCodeSvg"
-                  class="absolute inset-0 z-10 flex aspect-square h-auto w-full animate-pulse items-center justify-center bg-default"
+                  class="bg-default absolute inset-0 z-10 flex aspect-square h-auto w-full animate-pulse items-center justify-center"
                 >
-                  <Loader2 class="size-6 animate-spin" />
+                  <UIcon name="i-lucide-loader-circle" class="size-6 animate-spin" />
                 </div>
-                <div v-else class="relative z-10 overflow-hidden border border-muted p-5">
+                <div v-else class="border-muted relative z-10 overflow-hidden border p-5">
                   <div v-html="qrCodeSvg" class="flex aspect-square size-full items-center justify-center" />
                 </div>
               </div>
@@ -118,14 +117,14 @@
             </div>
 
             <div class="relative flex w-full items-center justify-center">
-              <div class="absolute inset-0 top-1/2 h-px w-full bg-border" />
+              <div class="bg-border absolute inset-0 top-1/2 h-px w-full" />
               <span class="bg-card relative px-2 py-1">or, enter the code manually</span>
             </div>
 
             <div class="flex w-full items-center justify-center space-x-2">
               <div class="flex w-full items-stretch">
-                <div v-if="!manualSetupKey" class="flex h-full w-full items-center justify-center bg-default p-3">
-                  <Loader2 class="size-4 animate-spin" />
+                <div v-if="!manualSetupKey" class="bg-default flex h-full w-full items-center justify-center p-3">
+                  <UIcon name="i-lucide-loader-circle" class="size-6 animate-spin" />
                 </div>
                 <template v-else>
                   <UInput v-model="manualSetupKey" :ui="{ trailing: 'pr-0.5' }" size="xl" class="w-full">
