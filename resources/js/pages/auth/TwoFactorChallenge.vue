@@ -51,11 +51,11 @@
 
           <UButton type="submit" :disabled="processing" block>Continue</UButton>
 
-          <div class="text-center text-sm text-muted">
+          <div class="text-muted text-center text-sm">
             <span>or you can </span>
             <button
               type="button"
-              class="text-primary underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:text-default hover:decoration-current! focus-visible:outline-primary"
+              class="text-primary hover:text-default hover:decoration-current! focus-visible:outline-primary underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out"
               @click="() => toggleRecoveryMode(clearErrors)"
             >
               {{ authConfigContent.toggleText }}
@@ -72,11 +72,11 @@
 
           <UButton type="submit" :disabled="processing" block>Continue</UButton>
 
-          <div class="text-center text-sm text-muted">
+          <div class="text-muted text-center text-sm">
             <span>or you can </span>
             <button
               type="button"
-              class="text-primary underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:text-default hover:decoration-current! focus-visible:outline-primary"
+              class="text-primary hover:text-default hover:decoration-current! focus-visible:outline-primary underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out"
               @click="() => toggleRecoveryMode(clearErrors)"
             >
               {{ authConfigContent.toggleText }}

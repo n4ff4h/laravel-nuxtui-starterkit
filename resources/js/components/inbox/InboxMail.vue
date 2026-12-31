@@ -77,12 +77,12 @@
       </template>
     </UDashboardNavbar>
 
-    <div class="flex flex-col justify-between gap-1 border-b border-default p-4 sm:flex-row sm:px-6">
+    <div class="border-default flex flex-col justify-between gap-1 border-b p-4 sm:flex-row sm:px-6">
       <div class="flex items-start gap-4 sm:my-1.5">
         <UAvatar v-bind="mail.from.avatar" :alt="mail.from.name" size="3xl" />
 
         <div class="min-w-0">
-          <p class="font-semibold text-highlighted">
+          <p class="text-highlighted font-semibold">
             {{ mail.from.name }}
           </p>
           <p class="text-muted">
@@ -91,7 +91,7 @@
         </div>
       </div>
 
-      <p class="text-sm text-muted max-sm:pl-16 sm:mt-2">
+      <p class="text-muted text-sm max-sm:pl-16 sm:mt-2">
         {{ format(new Date(mail.date), 'dd MMM HH:mm') }}
       </p>
     </div>

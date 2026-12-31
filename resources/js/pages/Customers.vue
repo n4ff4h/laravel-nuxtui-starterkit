@@ -1,11 +1,11 @@
 <script setup lang="ts">
   import Layout from '@/layouts/Default.vue'
+  import type { User } from '@/types'
   import type { TableColumn } from '@nuxt/ui'
   import { getPaginationRowModel, type Row } from '@tanstack/table-core'
   import { useFetch } from '@vueuse/core'
   import { upperFirst } from 'scule'
   import { h, ref, resolveComponent, useTemplateRef, watch } from 'vue'
-  import type { User } from '@/types'
 
   defineOptions({ layout: Layout })
 
@@ -291,8 +291,8 @@
         }"
       />
 
-      <div class="mt-auto flex items-center justify-between gap-3 border-t border-default pt-4">
-        <div class="text-sm text-muted">
+      <div class="border-default mt-auto flex items-center justify-between gap-3 border-t pt-4">
+        <div class="text-muted text-sm">
           {{ table?.tableApi?.getFilteredSelectedRowModel().rows.length || 0 }} of
           {{ table?.tableApi?.getFilteredRowModel().rows.length || 0 }} row(s) selected.
         </div>

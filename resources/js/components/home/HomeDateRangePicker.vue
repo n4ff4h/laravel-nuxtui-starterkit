@@ -76,7 +76,7 @@
 
 <template>
   <UPopover :content="{ align: 'start' }" :modal="true">
-    <UButton color="neutral" variant="ghost" icon="i-lucide-calendar" class="group data-[state=open]:bg-elevated">
+    <UButton color="neutral" variant="ghost" icon="i-lucide-calendar" class="data-[state=open]:bg-elevated group">
       <span class="truncate">
         <template v-if="selected.start">
           <template v-if="selected.end"> {{ df.format(selected.start) }} - {{ df.format(selected.end) }} </template>
@@ -90,13 +90,13 @@
       <template #trailing>
         <UIcon
           name="i-lucide-chevron-down"
-          class="size-5 shrink-0 text-dimmed transition-transform duration-200 group-data-[state=open]:rotate-180"
+          class="text-dimmed size-5 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-180"
         />
       </template>
     </UButton>
 
     <template #content>
-      <div class="flex items-stretch divide-default sm:divide-x">
+      <div class="divide-default flex items-stretch sm:divide-x">
         <div class="hidden flex-col justify-center sm:flex">
           <UButton
             v-for="(range, index) in ranges"

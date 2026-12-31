@@ -35,7 +35,7 @@
     description="Recovery codes let you regain access if you lose your 2FA device. Store them in a secure password manager."
     icon="i-lucide-lock-keyhole"
   >
-    <div class="flex flex-col gap-3 select-none sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex select-none flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <UButton :icon="isRecoveryCodesVisible ? 'i-lucide-eye-off' : 'i-lucide-eye'" @click="toggleRecoveryCodesVisibility">
         {{ isRecoveryCodesVisible ? 'Hide' : 'View' }} Recovery Codes
       </UButton>
@@ -56,15 +56,15 @@
         <AlertError :errors="errors" />
       </div>
       <div v-else class="mt-3 space-y-3">
-        <div ref="recoveryCodeSectionRef" class="grid gap-1 rounded-lg bg-muted p-4 font-mono text-sm">
+        <div ref="recoveryCodeSectionRef" class="bg-muted grid gap-1 rounded-lg p-4 font-mono text-sm">
           <div v-if="!recoveryCodesList.length" class="space-y-2">
-            <div v-for="n in 8" :key="n" class="h-4 animate-pulse rounded bg-muted/20" />
+            <div v-for="n in 8" :key="n" class="bg-muted/20 h-4 animate-pulse rounded" />
           </div>
           <div v-else v-for="(code, index) in recoveryCodesList" :key="index">
             {{ code }}
           </div>
         </div>
-        <p class="text-xs text-muted select-none">
+        <p class="text-muted select-none text-xs">
           Each recovery code can be used once to access your account and will be removed after use. If you need more, click
           <span class="font-bold">Regenerate Codes</span> above.
         </p>

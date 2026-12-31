@@ -88,10 +88,10 @@
         leading: 'p-2.5 rounded-full bg-primary/10 ring ring-inset ring-primary/25',
         title: 'font-normal text-muted text-xs uppercase',
       }"
-      class="first:rounded-l-lg last:rounded-r-lg hover:z-1 lg:rounded-none"
+      class="hover:z-1 first:rounded-l-lg last:rounded-r-lg lg:rounded-none"
     >
       <div class="flex items-center gap-2">
-        <span class="text-2xl font-semibold text-highlighted">
+        <span class="text-highlighted text-2xl font-semibold">
           {{ stat.value }}
         </span>
 

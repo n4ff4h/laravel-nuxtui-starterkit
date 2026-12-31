@@ -59,6 +59,6 @@
       </div>
     </template>
 
-    <template #footer> Or, return to <ULink to="/login" class="font-medium text-primary">log in</ULink>. </template>
+    <template #footer> Or, return to <ULink to="/login" class="text-primary font-medium">log in</ULink>. </template>
   </UAuthForm>
 </template>

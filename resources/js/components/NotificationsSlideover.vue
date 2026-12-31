@@ -15,7 +15,7 @@
         v-for="notification in notifications"
         :key="notification.id"
         :to="`/inbox?id=${notification.id}`"
-        class="relative -mx-3 flex items-center gap-3 rounded-md px-3 py-2.5 first:-mt-3 last:-mb-3 hover:bg-elevated/50"
+        class="hover:bg-elevated/50 relative -mx-3 flex items-center gap-3 rounded-md px-3 py-2.5 first:-mt-3 last:-mb-3"
       >
         <UChip color="error" :show="!!notification.unread" inset>
           <UAvatar v-bind="notification.sender.avatar" :alt="notification.sender.name" size="md" />
@@ -23,9 +23,9 @@
 
         <div class="flex-1 text-sm">
           <p class="flex items-center justify-between">
-            <span class="font-medium text-highlighted">{{ notification.sender.name }}</span>
+            <span class="text-highlighted font-medium">{{ notification.sender.name }}</span>
 
-            <time :datetime="notification.date" class="text-xs text-muted" v-text="formatTimeAgo(new Date(notification.date))" />
+            <time :datetime="notification.date" class="text-muted text-xs" v-text="formatTimeAgo(new Date(notification.date))" />
           </p>
 
           <p class="text-dimmed">

@@ -34,7 +34,7 @@
         <UFormField name="password" :error="errors.password" label="Password">
           <UInput type="password" class="w-full" autocomplete="current-password" placeholder="Password" required />
           <template #hint>
-            <TextLink v-if="canResetPassword" :href="request()" class="text-sm text-primary" :tabindex="5"> Forgot password? </TextLink>
+            <TextLink v-if="canResetPassword" :href="request()" class="text-primary text-sm" :tabindex="5"> Forgot password? </TextLink>
           </template>
         </UFormField>
 
@@ -45,7 +45,7 @@
         <UButton :loading="processing" type="submit" block class="mt-4">Log in</UButton>
       </div>
 
-      <div class="text-center text-sm text-muted">
+      <div class="text-muted text-center text-sm">
         Don't have an account?
         <TextLink :href="register()" :tabindex="5" class="text-primary">Sign up</TextLink>
       </div>

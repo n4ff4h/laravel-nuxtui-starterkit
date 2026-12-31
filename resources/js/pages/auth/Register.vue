@@ -69,9 +69,9 @@
       :loading="form.processing"
       @submit="onSubmit"
     >
-      <template #description> Already have an account? <ULink to="/login" class="font-medium text-primary">Login</ULink>. </template>
+      <template #description> Already have an account? <ULink to="/login" class="text-primary font-medium">Login</ULink>. </template>
 
-      <template #footer> By signing up, you agree to our <ULink to="/" class="font-medium text-primary">Terms of Service</ULink>. </template>
+      <template #footer> By signing up, you agree to our <ULink to="/" class="text-primary font-medium">Terms of Service</ULink>. </template>
     </UAuthForm>
   </div>
 </template>

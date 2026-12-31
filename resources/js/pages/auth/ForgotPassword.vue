@@ -31,7 +31,7 @@
 
       <div class="text-muted-foreground space-x-1 text-center text-sm">
         <span class="text-muted">Or, return to</span>
-        <TextLink :href="login()" class="text-sm font-medium text-primary">log in</TextLink>
+        <TextLink :href="login()" class="text-primary text-sm font-medium">log in</TextLink>
       </div>
     </div>
   </AuthLayout>

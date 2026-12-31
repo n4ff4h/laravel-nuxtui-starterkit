@@ -20,16 +20,16 @@
 </script>
 
 <template>
-  <ul role="list" class="divide-y divide-default">
+  <ul role="list" class="divide-default divide-y">
     <li v-for="(member, index) in members" :key="index" class="flex items-center justify-between gap-3 px-4 py-3 sm:px-6">
       <div class="flex min-w-0 items-center gap-3">
         <UAvatar v-bind="member.avatar" size="md" />
 
         <div class="min-w-0 text-sm">
-          <p class="truncate font-medium text-highlighted">
+          <p class="text-highlighted truncate font-medium">
             {{ member.name }}
           </p>
-          <p class="truncate text-muted">
+          <p class="text-muted truncate">
             {{ member.username }}
           </p>
         </div>

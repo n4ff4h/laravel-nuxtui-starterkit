@@ -21,7 +21,7 @@
     <Form v-bind="EmailVerificationNotificationController.store.form()" class="space-y-6 text-center" v-slot="{ processing }">
       <UButton :loading="processing" type="submit">Resend verification email</UButton>
 
-      <TextLink :href="logout()" as="button" class="mx-auto block text-sm font-medium text-primary"> Log out </TextLink>
+      <TextLink :href="logout()" as="button" class="text-primary mx-auto block text-sm font-medium"> Log out </TextLink>
     </Form>
   </AuthLayout>
 </template>

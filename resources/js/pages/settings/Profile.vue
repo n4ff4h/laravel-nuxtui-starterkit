@@ -93,7 +93,7 @@
             <div v-if="mustVerifyEmail && !auth.user.email_verified_at">
               <p class="text-muted">
                 Your email address is unverified.
-                <TextLink :href="send()" as="button" class="text-sm font-medium text-primary">
+                <TextLink :href="send()" as="button" class="text-primary text-sm font-medium">
                   Click here to resend the verification email.
                 </TextLink>
               </p>

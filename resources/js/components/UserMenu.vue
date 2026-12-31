@@ -118,7 +118,7 @@
           '--chip-light': `var(--color-${(item as any).chip}-500)`,
           '--chip-dark': `var(--color-${(item as any).chip}-400)`,
         }"
-        class="ms-0.5 size-2 rounded-full bg-(--chip-light) dark:bg-(--chip-dark)"
+        class="bg-(--chip-light) dark:bg-(--chip-dark) ms-0.5 size-2 rounded-full"
       />
     </template>
   </UDropdownMenu>

@@ -44,7 +44,7 @@
 </script>
 
 <template>
-  <div class="divide-y divide-default overflow-y-auto">
+  <div class="divide-default divide-y overflow-y-auto">
     <div
       v-for="(mail, index) in mails"
       :key="index"
@@ -74,7 +74,7 @@
         <p class="truncate" :class="[mail.unread && 'font-semibold']">
           {{ mail.subject }}
         </p>
-        <p class="line-clamp-1 text-dimmed">
+        <p class="text-dimmed line-clamp-1">
           {{ mail.body }}
         </p>
       </div>

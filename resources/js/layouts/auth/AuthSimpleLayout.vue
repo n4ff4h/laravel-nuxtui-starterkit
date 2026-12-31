@@ -23,7 +23,7 @@
           </Link>
           <div class="space-y-2 text-center">
             <h1 class="text-xl font-medium">{{ title }}</h1>
-            <p class="text-center text-sm text-muted">{{ description }}</p>
+            <p class="text-muted text-center text-sm">{{ description }}</p>
           </div>
         </div>
         <slot />
