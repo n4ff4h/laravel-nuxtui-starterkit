@@ -52,14 +52,6 @@ jobs:
       - name: Build Assets
         run: pnpm run build
 
-      - name: Rector Cache
-        uses: actions/cache@v4
-        with:
-          path: /tmp/rector
-          key: ${{ runner.os }}-rector-${{ hashFiles('composer.lock') }}
-          restore-keys: ${{ runner.os }}-rector-
-      - run: mkdir -p /tmp/rector
-
       - name: PHPStan Cache
         uses: actions/cache@v4
         with:
