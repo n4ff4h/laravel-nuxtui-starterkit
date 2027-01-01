@@ -1,5 +1,5 @@
 {
-    "semi": false,
+    "semi": true,
     "singleQuote": true,
     "singleAttributePerLine": false,
     "htmlWhitespaceSensitivity": "css",
