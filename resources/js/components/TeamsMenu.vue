@@ -1,10 +1,10 @@
 <script setup lang="ts">
-  import type { DropdownMenuItem } from '@nuxt/ui'
-  import { computed, ref } from 'vue'
+  import type { DropdownMenuItem } from '@nuxt/ui';
+  import { computed, ref } from 'vue';
 
   defineProps<{
-    collapsed?: boolean
-  }>()
+    collapsed?: boolean;
+  }>();
 
   const teams = ref([
     {
@@ -28,15 +28,15 @@
         alt: 'Vitest',
       },
     },
-  ])
-  const selectedTeam = ref(teams.value[0])
+  ]);
+  const selectedTeam = ref(teams.value[0]);
 
   const items = computed<DropdownMenuItem[][]>(() => {
     return [
       teams.value.map((team) => ({
         ...team,
         onSelect() {
-          selectedTeam.value = team
+          selectedTeam.value = team;
         },
       })),
       [
@@ -49,8 +49,8 @@
           icon: 'i-lucide-cog',
         },
       ],
-    ]
-  })
+    ];
+  });
 </script>
 
 <template>

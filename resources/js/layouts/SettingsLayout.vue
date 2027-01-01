@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import type { NavigationMenuItem } from '@nuxt/ui'
+  import type { NavigationMenuItem } from '@nuxt/ui';
 
   const links = [
     [
@@ -39,7 +39,7 @@
         target: '_blank',
       },
     ],
-  ] satisfies NavigationMenuItem[][]
+  ] satisfies NavigationMenuItem[][];
 </script>
 
 <template>

@@ -1,15 +1,15 @@
 <script setup lang="ts">
-  import NewPasswordController from '@/actions/App/Http/Controllers/Auth/NewPasswordController'
-  import AuthLayout from '@/layouts/AuthLayout.vue'
-  import { Form, Head } from '@inertiajs/vue3'
-  import { ref } from 'vue'
+  import NewPasswordController from '@/actions/App/Http/Controllers/Auth/NewPasswordController';
+  import AuthLayout from '@/layouts/AuthLayout.vue';
+  import { Form, Head } from '@inertiajs/vue3';
+  import { ref } from 'vue';
 
   const props = defineProps<{
-    token: string
-    email: string
-  }>()
+    token: string;
+    email: string;
+  }>();
 
-  const inputEmail = ref(props.email)
+  const inputEmail = ref(props.email);
 </script>
 
 <template>

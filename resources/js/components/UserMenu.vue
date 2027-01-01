@@ -1,23 +1,23 @@
 <script setup lang="ts">
-  import { logout } from '@/routes'
-  import { router } from '@inertiajs/vue3'
-  import type { DropdownMenuItem } from '@nuxt/ui'
-  import { useColorMode } from '@vueuse/core'
+  import { logout } from '@/routes';
+  import { router } from '@inertiajs/vue3';
+  import type { DropdownMenuItem } from '@nuxt/ui';
+  import { useColorMode } from '@vueuse/core';
 
   defineProps<{
-    collapsed?: boolean
-  }>()
+    collapsed?: boolean;
+  }>();
 
-  const colorMode = useColorMode()
-  const auth = useAuth()
-  const { getInitials } = useInitials()
+  const colorMode = useColorMode();
+  const auth = useAuth();
+  const { getInitials } = useInitials();
 
   const user = computed(() => ({
     name: auth.value.user.name,
     avatar: {
       text: getInitials(auth.value.user.name),
     },
-  }))
+  }));
 
   const items = computed<DropdownMenuItem[][]>(() => [
     [
@@ -53,9 +53,9 @@
             type: 'checkbox',
             checked: colorMode.value === 'light',
             onSelect(e: Event) {
-              e.preventDefault()
+              e.preventDefault();
 
-              colorMode.value = 'light'
+              colorMode.value = 'light';
             },
           },
           {
@@ -65,11 +65,11 @@
             checked: colorMode.value === 'dark',
             onUpdateChecked(checked: boolean) {
               if (checked) {
-                colorMode.value = 'dark'
+                colorMode.value = 'dark';
               }
             },
             onSelect(e: Event) {
-              e.preventDefault()
+              e.preventDefault();
             },
           },
         ],
@@ -83,10 +83,10 @@
         onSelect: () => handleLogout(),
       },
     ],
-  ])
+  ]);
 
   function handleLogout() {
-    router.flushAll()
+    router.flushAll();
   }
 </script>
 

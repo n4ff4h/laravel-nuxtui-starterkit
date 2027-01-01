@@ -1,11 +1,11 @@
 <script setup lang="ts">
-  import { formatTimeAgo, useFetch } from '@vueuse/core'
-  import { useDashboard } from '../composables/useDashboard'
-  import type { Notification } from '../types'
+  import { formatTimeAgo, useFetch } from '@vueuse/core';
+  import { useDashboard } from '../composables/useDashboard';
+  import type { Notification } from '../types';
 
-  const { isNotificationsSlideoverOpen } = useDashboard()
+  const { isNotificationsSlideoverOpen } = useDashboard();
 
-  const { data: notifications } = useFetch('https://dashboard-template.nuxt.dev/api/notifications', { initialData: [] }).json<Notification[]>()
+  const { data: notifications } = useFetch('https://dashboard-template.nuxt.dev/api/notifications', { initialData: [] }).json<Notification[]>();
 </script>
 
 <template>

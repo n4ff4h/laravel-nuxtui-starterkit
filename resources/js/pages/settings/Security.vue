@@ -1,23 +1,23 @@
 <script setup lang="ts">
-  import PasswordController from '@/actions/App/Http/Controllers/Settings/PasswordController'
-  import Layout from '@/layouts/Default.vue'
-  import SettingsLayout from '@/layouts/SettingsLayout.vue'
-  import { Form, Head } from '@inertiajs/vue3'
+  import PasswordController from '@/actions/App/Http/Controllers/Settings/PasswordController';
+  import Layout from '@/layouts/Default.vue';
+  import SettingsLayout from '@/layouts/SettingsLayout.vue';
+  import { Form, Head } from '@inertiajs/vue3';
 
-  defineOptions({ layout: Layout })
+  defineOptions({ layout: Layout });
 
   withDefaults(
     defineProps<{
-      requiresConfirmation?: boolean
-      twoFactorEnabled?: boolean
+      requiresConfirmation?: boolean;
+      twoFactorEnabled?: boolean;
     }>(),
     {
       requiresConfirmation: false,
       twoFactorEnabled: false,
     },
-  )
+  );
 
-  const toast = useToast()
+  const toast = useToast();
 
   function handleSuccess() {
     toast.add({
@@ -25,7 +25,7 @@
       description: 'Your password has been updated.',
       icon: 'i-lucide-check',
       color: 'success',
-    })
+    });
   }
 </script>
 

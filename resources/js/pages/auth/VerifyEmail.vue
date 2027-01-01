@@ -1,13 +1,13 @@
 <script setup lang="ts">
-  import EmailVerificationNotificationController from '@/actions/App/Http/Controllers/Auth/EmailVerificationNotificationController'
-  import TextLink from '@/components/TextLink.vue'
-  import AuthLayout from '@/layouts/AuthLayout.vue'
-  import { logout } from '@/routes'
-  import { Form, Head } from '@inertiajs/vue3'
+  import EmailVerificationNotificationController from '@/actions/App/Http/Controllers/Auth/EmailVerificationNotificationController';
+  import TextLink from '@/components/TextLink.vue';
+  import AuthLayout from '@/layouts/AuthLayout.vue';
+  import { logout } from '@/routes';
+  import { Form, Head } from '@inertiajs/vue3';
 
   defineProps<{
-    status?: string
-  }>()
+    status?: string;
+  }>();
 </script>
 
 <template>

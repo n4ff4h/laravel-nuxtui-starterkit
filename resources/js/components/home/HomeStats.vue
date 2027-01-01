@@ -1,19 +1,19 @@
 <script setup lang="ts">
-  import type { Period, Range, Stat } from '@/types'
-  import { randomInt } from '@/utils'
-  import { ref, watch } from 'vue'
+  import type { Period, Range, Stat } from '@/types';
+  import { randomInt } from '@/utils';
+  import { ref, watch } from 'vue';
 
   const props = defineProps<{
-    period: Period
-    range: Range
-  }>()
+    period: Period;
+    range: Range;
+  }>();
 
   function formatCurrency(value: number): string {
     return value.toLocaleString('en-US', {
       style: 'currency',
       currency: 'USD',
       maximumFractionDigits: 0,
-    })
+    });
   }
 
   const baseStats = [
@@ -50,27 +50,27 @@
       minVariation: -5,
       maxVariation: 15,
     },
-  ]
+  ];
 
-  const stats = ref<Stat[]>([])
+  const stats = ref<Stat[]>([]);
 
   watch(
     [() => props.period, () => props.range],
     () => {
       stats.value = baseStats.map((stat) => {
-        const value = randomInt(stat.minValue, stat.maxValue)
-        const variation = randomInt(stat.minVariation, stat.maxVariation)
+        const value = randomInt(stat.minValue, stat.maxValue);
+        const variation = randomInt(stat.minVariation, stat.maxVariation);
 
         return {
           title: stat.title,
           icon: stat.icon,
           value: stat.formatter ? stat.formatter(value) : value,
           variation,
-        }
-      })
+        };
+      });
     },
     { immediate: true },
-  )
+  );
 </script>
 
 <template>

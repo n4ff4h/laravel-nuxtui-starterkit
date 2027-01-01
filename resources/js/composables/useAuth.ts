@@ -1,3 +1,3 @@
 export function useAuth() {
-  return computed(() => usePage().props.auth)
+  return computed(() => usePage().props.auth);
 }

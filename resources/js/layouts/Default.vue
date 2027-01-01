@@ -1,10 +1,10 @@
 <script setup lang="ts">
-  import type { NavigationMenuItem } from '@nuxt/ui'
+  import type { NavigationMenuItem } from '@nuxt/ui';
 
-  const { url } = usePage()
-  const toast = useToast()
+  const { url } = usePage();
+  const toast = useToast();
 
-  const open = ref(false)
+  const open = ref(false);
 
   const links = [
     [
@@ -13,7 +13,7 @@
         icon: 'i-lucide-house',
         to: '/dashboard',
         onSelect: () => {
-          open.value = false
+          open.value = false;
         },
       },
       {
@@ -22,7 +22,7 @@
         to: '/inbox',
         badge: '4',
         onSelect: () => {
-          open.value = false
+          open.value = false;
         },
       },
       {
@@ -30,7 +30,7 @@
         icon: 'i-lucide-users',
         to: '/customers',
         onSelect: () => {
-          open.value = false
+          open.value = false;
         },
       },
       {
@@ -45,28 +45,28 @@
             to: '/settings/profile',
             exact: true,
             onSelect: () => {
-              open.value = false
+              open.value = false;
             },
           },
           {
             label: 'Members',
             to: '/settings/members',
             onSelect: () => {
-              open.value = false
+              open.value = false;
             },
           },
           {
             label: 'Notifications',
             to: '/settings/notifications',
             onSelect: () => {
-              open.value = false
+              open.value = false;
             },
           },
           {
             label: 'Security',
             to: '/settings/security',
             onSelect: () => {
-              open.value = false
+              open.value = false;
             },
           },
         ],
@@ -86,7 +86,7 @@
         target: '_blank',
       },
     ],
-  ] satisfies NavigationMenuItem[][]
+  ] satisfies NavigationMenuItem[][];
 
   const groups = computed(() => [
     {
@@ -107,9 +107,9 @@
         },
       ],
     },
-  ])
+  ]);
 
-  const cookie = useStorage('cookie-consent', 'pending')
+  const cookie = useStorage('cookie-consent', 'pending');
   if (cookie.value !== 'accepted') {
     toast.add({
       title: 'We use first-party cookies to enhance your experience on our website.',
@@ -121,7 +121,7 @@
           color: 'neutral',
           variant: 'outline',
           onClick: () => {
-            cookie.value = 'accepted'
+            cookie.value = 'accepted';
           },
         },
         {
@@ -130,7 +130,7 @@
           variant: 'ghost',
         },
       ],
-    })
+    });
   }
 </script>
 

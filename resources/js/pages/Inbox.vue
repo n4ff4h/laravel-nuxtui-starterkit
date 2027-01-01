@@ -1,10 +1,10 @@
 <script setup lang="ts">
-  import Layout from '@/layouts/Default.vue'
-  import { breakpointsTailwind, useBreakpoints, useFetch } from '@vueuse/core'
-  import { computed, ref, watch } from 'vue'
-  import type { Mail } from '../types'
+  import Layout from '@/layouts/Default.vue';
+  import { breakpointsTailwind, useBreakpoints, useFetch } from '@vueuse/core';
+  import { computed, ref, watch } from 'vue';
+  import type { Mail } from '../types';
 
-  defineOptions({ layout: Layout })
+  defineOptions({ layout: Layout });
 
   const tabItems = [
     {
@@ -15,42 +15,42 @@
       label: 'Unread',
       value: 'unread',
     },
-  ]
-  const selectedTab = ref('all')
+  ];
+  const selectedTab = ref('all');
 
-  const { data: mails } = useFetch('https://dashboard-template.nuxt.dev/api/mails', { initialData: [] }).json<Mail[]>()
+  const { data: mails } = useFetch('https://dashboard-template.nuxt.dev/api/mails', { initialData: [] }).json<Mail[]>();
 
   // Filter mails based on the selected tab
   const filteredMails = computed(() => {
     if (selectedTab.value === 'unread') {
-      return mails.value?.filter((mail) => !!mail.unread) ?? []
+      return mails.value?.filter((mail) => !!mail.unread) ?? [];
     }
 
-    return mails.value ?? []
-  })
+    return mails.value ?? [];
+  });
 
-  const selectedMail = ref<Mail | null>()
+  const selectedMail = ref<Mail | null>();
 
   const isMailPanelOpen = computed({
     get() {
-      return !!selectedMail.value
+      return !!selectedMail.value;
     },
     set(value: boolean) {
       if (!value) {
-        selectedMail.value = null
+        selectedMail.value = null;
       }
     },
-  })
+  });
 
   // Reset selected mail if it's not in the filtered mails
   watch(filteredMails, () => {
     if (!filteredMails.value.find((mail) => mail.id === selectedMail.value?.id)) {
-      selectedMail.value = null
+      selectedMail.value = null;
     }
-  })
+  });
 
-  const breakpoints = useBreakpoints(breakpointsTailwind)
-  const isMobile = breakpoints.smaller('lg')
+  const breakpoints = useBreakpoints(breakpointsTailwind);
+  const isMobile = breakpoints.smaller('lg');
 </script>
 
 <template>

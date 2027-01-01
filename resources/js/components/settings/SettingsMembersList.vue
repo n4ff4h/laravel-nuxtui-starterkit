@@ -1,10 +1,10 @@
 <script setup lang="ts">
-  import type { DropdownMenuItem } from '@nuxt/ui'
-  import type { Member } from '../../types'
+  import type { DropdownMenuItem } from '@nuxt/ui';
+  import type { Member } from '../../types';
 
   defineProps<{
-    members: Member[]
-  }>()
+    members: Member[];
+  }>();
 
   const items = [
     {
@@ -16,7 +16,7 @@
       color: 'error' as const,
       onSelect: () => console.log('Remove member'),
     },
-  ] satisfies DropdownMenuItem[]
+  ] satisfies DropdownMenuItem[];
 </script>
 
 <template>

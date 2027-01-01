@@ -1,23 +1,23 @@
 <script setup lang="ts">
-  import { disable } from '@/routes/two-factor'
-  import { Form } from '@inertiajs/vue3'
+  import { disable } from '@/routes/two-factor';
+  import { Form } from '@inertiajs/vue3';
 
   withDefaults(
     defineProps<{
-      requiresConfirmation?: boolean
-      twoFactorEnabled?: boolean
+      requiresConfirmation?: boolean;
+      twoFactorEnabled?: boolean;
     }>(),
     {
       requiresConfirmation: false,
       twoFactorEnabled: false,
     },
-  )
+  );
 
-  const { clearTwoFactorAuthData } = useTwoFactorAuth()
+  const { clearTwoFactorAuthData } = useTwoFactorAuth();
 
   onUnmounted(() => {
-    clearTwoFactorAuthData()
-  })
+    clearTwoFactorAuthData();
+  });
 </script>
 
 <template>

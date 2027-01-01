@@ -1,9 +1,9 @@
 <script setup lang="ts">
-  import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController'
-  import { Form } from '@inertiajs/vue3'
+  import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
+  import { Form } from '@inertiajs/vue3';
 
-  const open = ref(false)
-  const passwordInput = useTemplateRef('passwordInput')
+  const open = ref(false);
+  const passwordInput = useTemplateRef('passwordInput');
 </script>
 
 <template>
@@ -35,9 +35,9 @@
             variant="subtle"
             @click="
               () => {
-                clearErrors()
-                reset()
-                open = false
+                clearErrors();
+                reset();
+                open = false;
               }
             "
           />

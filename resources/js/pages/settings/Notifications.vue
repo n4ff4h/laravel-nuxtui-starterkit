@@ -1,10 +1,10 @@
 <script setup lang="ts">
-  import Layout from '@/layouts/Default.vue'
-  import SettingsLayout from '@/layouts/SettingsLayout.vue'
-  import { Head } from '@inertiajs/vue3'
-  import { reactive } from 'vue'
+  import Layout from '@/layouts/Default.vue';
+  import SettingsLayout from '@/layouts/SettingsLayout.vue';
+  import { Head } from '@inertiajs/vue3';
+  import { reactive } from 'vue';
 
-  defineOptions({ layout: Layout })
+  defineOptions({ layout: Layout });
 
   const state = reactive<{ [key: string]: boolean }>({
     email: true,
@@ -12,7 +12,7 @@
     product_updates: true,
     weekly_digest: false,
     important_updates: true,
-  })
+  });
 
   const sections = [
     {
@@ -52,11 +52,11 @@
         },
       ],
     },
-  ]
+  ];
 
   async function onChange() {
     // Do something with data
-    console.log(state)
+    console.log(state);
   }
 </script>
 

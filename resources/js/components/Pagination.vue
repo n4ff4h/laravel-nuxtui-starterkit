@@ -1,16 +1,16 @@
 <script setup lang="ts">
-  import { WithPagination } from '@/modules/network/models/pagination'
-  import { NuxtTable } from '@/types/nuxt'
+  import { WithPagination } from '@/modules/network/models/pagination';
+  import { NuxtTable } from '@/types/nuxt';
 
   const props = defineProps<{
-    table: NuxtTable | null
-    paginatedData: WithPagination<any>
-  }>()
+    table: NuxtTable | null;
+    paginatedData: WithPagination<any>;
+  }>();
 
   function updatePage(page: number) {
     router.reload({
       data: { page },
-    })
+    });
   }
 </script>
 

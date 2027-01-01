@@ -1,15 +1,15 @@
 <script setup lang="ts">
-  import type { Period, Range, Sale } from '@/types'
-  import { randomFrom, randomInt } from '@/utils'
-  import type { TableColumn } from '@nuxt/ui'
-  import { h, ref, resolveComponent, watch } from 'vue'
+  import type { Period, Range, Sale } from '@/types';
+  import { randomFrom, randomInt } from '@/utils';
+  import type { TableColumn } from '@nuxt/ui';
+  import { h, ref, resolveComponent, watch } from 'vue';
 
   const props = defineProps<{
-    period: Period
-    range: Range
-  }>()
+    period: Period;
+    range: Range;
+  }>();
 
-  const UBadge = resolveComponent('UBadge')
+  const UBadge = resolveComponent('UBadge');
 
   const sampleEmails = [
     'james.anderson@example.com',
@@ -17,19 +17,19 @@
     'william.brown@example.com',
     'emma.davis@example.com',
     'ethan.harris@example.com',
-  ]
+  ];
 
-  const data = ref<Sale[]>([])
+  const data = ref<Sale[]>([]);
 
   watch(
     [() => props.period, () => props.range],
     () => {
-      const sales: Sale[] = []
-      const currentDate = new Date()
+      const sales: Sale[] = [];
+      const currentDate = new Date();
 
       for (let i = 0; i < 5; i++) {
-        const hoursAgo = randomInt(0, 48)
-        const date = new Date(currentDate.getTime() - hoursAgo * 3600000)
+        const hoursAgo = randomInt(0, 48);
+        const date = new Date(currentDate.getTime() - hoursAgo * 3600000);
 
         sales.push({
           id: (4600 - i).toString(),
@@ -37,13 +37,13 @@
           status: randomFrom(['paid', 'failed', 'refunded']),
           email: randomFrom(sampleEmails),
           amount: randomInt(100, 1000),
-        })
+        });
       }
 
-      data.value = sales.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+      data.value = sales.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
     },
     { immediate: true },
-  )
+  );
 
   const columns: TableColumn<Sale>[] = [
     {
@@ -61,7 +61,7 @@
           hour: '2-digit',
           minute: '2-digit',
           hour12: false,
-        })
+        });
       },
     },
     {
@@ -72,9 +72,9 @@
           paid: 'success' as const,
           failed: 'error' as const,
           refunded: 'neutral' as const,
-        }[row.getValue('status') as string]
+        }[row.getValue('status') as string];
 
-        return h(UBadge, { class: 'capitalize', variant: 'subtle', color }, () => row.getValue('status'))
+        return h(UBadge, { class: 'capitalize', variant: 'subtle', color }, () => row.getValue('status'));
       },
     },
     {
@@ -85,17 +85,17 @@
       accessorKey: 'amount',
       header: () => h('div', { class: 'text-right' }, 'Amount'),
       cell: ({ row }) => {
-        const amount = Number.parseFloat(row.getValue('amount'))
+        const amount = Number.parseFloat(row.getValue('amount'));
 
         const formatted = new Intl.NumberFormat('en-US', {
           style: 'currency',
           currency: 'EUR',
-        }).format(amount)
+        }).format(amount);
 
-        return h('div', { class: 'text-right font-medium' }, formatted)
+        return h('div', { class: 'text-right font-medium' }, formatted);
       },
     },
-  ]
+  ];
 </script>
 
 <template>

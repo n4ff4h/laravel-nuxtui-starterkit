@@ -1,18 +1,18 @@
 <script setup lang="ts">
-  import { store } from '@/actions/App/Http/Controllers/Auth/RegisteredUserController'
-  import Layout from '@/layouts/AuthBasic.vue'
-  import { Head, router } from '@inertiajs/vue3'
-  import type { FormSubmitEvent } from '@nuxt/ui'
-  import * as z from 'zod'
+  import { store } from '@/actions/App/Http/Controllers/Auth/RegisteredUserController';
+  import Layout from '@/layouts/AuthBasic.vue';
+  import { Head, router } from '@inertiajs/vue3';
+  import type { FormSubmitEvent } from '@nuxt/ui';
+  import * as z from 'zod';
 
-  defineOptions({ layout: Layout })
+  defineOptions({ layout: Layout });
 
   const form = useForm({
     name: '',
     email: '',
     password: '',
     password_confirmation: '',
-  })
+  });
 
   const fields = [
     {
@@ -33,26 +33,26 @@
       type: 'password' as const,
       placeholder: 'Password',
     },
-  ]
+  ];
 
   const schema = z.object({
     name: z.string('Name is required').min(1),
     email: z.email('Invalid email'),
     password: z.string('Password is required').min(8, 'Must be at least 8 characters'),
-  })
+  });
 
-  type Schema = z.output<typeof schema>
-  const authForm = useTemplateRef('authForm')
+  type Schema = z.output<typeof schema>;
+  const authForm = useTemplateRef('authForm');
 
   router.on('error', (errors) => {
-    authForm.value!.formRef!.setErrors(getErrors(errors.detail.errors))
-  })
+    authForm.value!.formRef!.setErrors(getErrors(errors.detail.errors));
+  });
 
   function onSubmit(payload: FormSubmitEvent<Schema>) {
-    form.defaults(payload.data).reset()
-    form.password_confirmation = payload.data.password
-    form.submit(store())
-    form.reset('password', 'password_confirmation')
+    form.defaults(payload.data).reset();
+    form.password_confirmation = payload.data.password;
+    form.submit(store());
+    form.reset('password', 'password_confirmation');
   }
 </script>
 

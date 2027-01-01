@@ -1,32 +1,32 @@
 <script setup lang="ts">
-  import AlertError from '@/components/AlertError.vue'
-  import { useTwoFactorAuth } from '@/composables/useTwoFactorAuth'
-  import { regenerateRecoveryCodes } from '@/routes/two-factor'
-  import { Form } from '@inertiajs/vue3'
-  import { nextTick, onMounted, ref } from 'vue'
+  import AlertError from '@/components/AlertError.vue';
+  import { useTwoFactorAuth } from '@/composables/useTwoFactorAuth';
+  import { regenerateRecoveryCodes } from '@/routes/two-factor';
+  import { Form } from '@inertiajs/vue3';
+  import { nextTick, onMounted, ref } from 'vue';
 
-  const { recoveryCodesList, fetchRecoveryCodes, errors } = useTwoFactorAuth()
-  const isRecoveryCodesVisible = ref<boolean>(false)
-  const recoveryCodeSectionRef = ref<HTMLDivElement | null>(null)
+  const { recoveryCodesList, fetchRecoveryCodes, errors } = useTwoFactorAuth();
+  const isRecoveryCodesVisible = ref<boolean>(false);
+  const recoveryCodeSectionRef = ref<HTMLDivElement | null>(null);
 
   async function toggleRecoveryCodesVisibility() {
     if (!isRecoveryCodesVisible.value && !recoveryCodesList.value.length) {
-      await fetchRecoveryCodes()
+      await fetchRecoveryCodes();
     }
 
-    isRecoveryCodesVisible.value = !isRecoveryCodesVisible.value
+    isRecoveryCodesVisible.value = !isRecoveryCodesVisible.value;
 
     if (isRecoveryCodesVisible.value) {
-      await nextTick()
-      recoveryCodeSectionRef.value?.scrollIntoView({ behavior: 'smooth' })
+      await nextTick();
+      recoveryCodeSectionRef.value?.scrollIntoView({ behavior: 'smooth' });
     }
   }
 
   onMounted(async () => {
     if (!recoveryCodesList.value.length) {
-      await fetchRecoveryCodes()
+      await fetchRecoveryCodes();
     }
-  })
+  });
 </script>
 
 <template>

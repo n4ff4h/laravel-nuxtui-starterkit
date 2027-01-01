@@ -1,69 +1,69 @@
 <script setup lang="ts">
-  import { update } from '@/actions/App/Http/Controllers/Settings/ProfileController'
-  import Layout from '@/layouts/Default.vue'
-  import SettingsLayout from '@/layouts/SettingsLayout.vue'
-  import { send } from '@/routes/verification'
-  import { Head } from '@inertiajs/vue3'
-  import type { FormSubmitEvent } from '@nuxt/ui'
-  import * as z from 'zod'
+  import { update } from '@/actions/App/Http/Controllers/Settings/ProfileController';
+  import Layout from '@/layouts/Default.vue';
+  import SettingsLayout from '@/layouts/SettingsLayout.vue';
+  import { send } from '@/routes/verification';
+  import { Head } from '@inertiajs/vue3';
+  import type { FormSubmitEvent } from '@nuxt/ui';
+  import * as z from 'zod';
 
-  defineOptions({ layout: Layout })
+  defineOptions({ layout: Layout });
 
   defineProps<{
-    mustVerifyEmail: boolean
-    status?: string
-  }>()
+    mustVerifyEmail: boolean;
+    status?: string;
+  }>();
 
-  const fileRef = ref<HTMLInputElement>()
+  const fileRef = ref<HTMLInputElement>();
 
   const profileSchema = z.object({
     name: z.string().min(2, 'Too short'),
     email: z.email('Invalid email'),
     avatar: z.string().optional(),
-  })
+  });
 
-  type ProfileSchema = z.output<typeof profileSchema>
-  const auth = useAuth()
+  type ProfileSchema = z.output<typeof profileSchema>;
+  const auth = useAuth();
 
   const profile = reactive<Partial<ProfileSchema>>({
     name: auth.value.user.name,
     email: auth.value.user.email,
     avatar: undefined,
-  })
+  });
 
   const form = useForm<Partial<ProfileSchema>>({
     name: '',
     email: '',
     avatar: undefined,
-  })
+  });
 
-  const toast = useToast()
+  const toast = useToast();
   async function onSubmit(event: FormSubmitEvent<ProfileSchema>) {
-    form.name = event.data.name
-    form.email = event.data.email
-    form.avatar = event.data.avatar
-    form.submit(update())
+    form.name = event.data.name;
+    form.email = event.data.email;
+    form.avatar = event.data.avatar;
+    form.submit(update());
 
     toast.add({
       title: 'Success',
       description: 'Your settings have been updated.',
       icon: 'i-lucide-check',
       color: 'success',
-    })
+    });
   }
 
   function onFileChange(e: Event) {
-    const input = e.target as HTMLInputElement
+    const input = e.target as HTMLInputElement;
 
     if (!input.files?.length) {
-      return
+      return;
     }
 
-    profile.avatar = URL.createObjectURL(input.files[0])
+    profile.avatar = URL.createObjectURL(input.files[0]);
   }
 
   function onFileClick() {
-    fileRef.value?.click()
+    fileRef.value?.click();
   }
 </script>
 

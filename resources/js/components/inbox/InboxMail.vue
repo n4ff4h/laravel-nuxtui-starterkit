@@ -1,13 +1,13 @@
 <script setup lang="ts">
-  import { format } from 'date-fns'
-  import { ref } from 'vue'
-  import type { Mail } from '../../types'
+  import { format } from 'date-fns';
+  import { ref } from 'vue';
+  import type { Mail } from '../../types';
 
   defineProps<{
-    mail: Mail
-  }>()
+    mail: Mail;
+  }>();
 
-  const emits = defineEmits(['close'])
+  const emits = defineEmits(['close']);
 
   const dropdownItems = [
     [
@@ -30,28 +30,28 @@
         icon: 'i-lucide-circle-pause',
       },
     ],
-  ]
+  ];
 
-  const toast = useToast()
+  const toast = useToast();
 
-  const reply = ref('')
-  const loading = ref(false)
+  const reply = ref('');
+  const loading = ref(false);
 
   function onSubmit() {
-    loading.value = true
+    loading.value = true;
 
     setTimeout(() => {
-      reply.value = ''
+      reply.value = '';
 
       toast.add({
         title: 'Email sent',
         description: 'Your email has been sent successfully',
         icon: 'i-lucide-check-circle',
         color: 'success',
-      })
+      });
 
-      loading.value = false
-    }, 1000)
+      loading.value = false;
+    }, 1000);
   }
 </script>
 

@@ -1,13 +1,13 @@
 <script setup lang="ts">
-  import Layout from '@/layouts/Default.vue'
-  import type { Period, Range } from '@/types'
-  import type { DropdownMenuItem } from '@nuxt/ui'
-  import { sub } from 'date-fns'
-  import { ref, shallowRef } from 'vue'
+  import Layout from '@/layouts/Default.vue';
+  import type { Period, Range } from '@/types';
+  import type { DropdownMenuItem } from '@nuxt/ui';
+  import { sub } from 'date-fns';
+  import { ref, shallowRef } from 'vue';
 
-  defineOptions({ layout: Layout })
+  defineOptions({ layout: Layout });
 
-  const { isNotificationsSlideoverOpen } = useDashboard()
+  const { isNotificationsSlideoverOpen } = useDashboard();
 
   const items = [
     [
@@ -22,13 +22,13 @@
         to: '/customers',
       },
     ],
-  ] satisfies DropdownMenuItem[][]
+  ] satisfies DropdownMenuItem[][];
 
   const range = shallowRef<Range>({
     start: sub(new Date(), { days: 14 }),
     end: new Date(),
-  })
-  const period = ref<Period>('daily')
+  });
+  const period = ref<Period>('daily');
 </script>
 
 <template>

@@ -1,15 +1,15 @@
 <script setup lang="ts">
-  import AuthenticatedSessionController from '@/actions/App/Http/Controllers/Auth/AuthenticatedSessionController'
-  import TextLink from '@/components/TextLink.vue'
-  import AuthBase from '@/layouts/AuthLayout.vue'
-  import { register } from '@/routes'
-  import { request } from '@/routes/password'
-  import { Form, Head } from '@inertiajs/vue3'
+  import AuthenticatedSessionController from '@/actions/App/Http/Controllers/Auth/AuthenticatedSessionController';
+  import TextLink from '@/components/TextLink.vue';
+  import AuthBase from '@/layouts/AuthLayout.vue';
+  import { register } from '@/routes';
+  import { request } from '@/routes/password';
+  import { Form, Head } from '@inertiajs/vue3';
 
   defineProps<{
-    status?: string
-    canResetPassword: boolean
-  }>()
+    status?: string;
+    canResetPassword: boolean;
+  }>();
 </script>
 
 <template>

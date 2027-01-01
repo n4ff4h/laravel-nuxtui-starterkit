@@ -1,31 +1,31 @@
 <script setup lang="ts">
-  import { confirm, enable } from '@/routes/two-factor'
-  import { Form } from '@inertiajs/vue3'
+  import { confirm, enable } from '@/routes/two-factor';
+  import { Form } from '@inertiajs/vue3';
 
   const props = defineProps<{
-    requiresConfirmation: boolean
-    twoFactorEnabled: boolean
-  }>()
+    requiresConfirmation: boolean;
+    twoFactorEnabled: boolean;
+  }>();
 
-  const open = ref(false)
-  const { copy, copied } = useClipboard()
-  const { hasSetupData, qrCodeSvg, manualSetupKey, clearSetupData, fetchSetupData, errors } = useTwoFactorAuth()
+  const open = ref(false);
+  const { copy, copied } = useClipboard();
+  const { hasSetupData, qrCodeSvg, manualSetupKey, clearSetupData, fetchSetupData, errors } = useTwoFactorAuth();
 
-  const showVerificationStep = ref(false)
-  const code = ref<number[]>([])
-  const codeValue = computed<string>(() => code.value.join(''))
+  const showVerificationStep = ref(false);
+  const code = ref<number[]>([]);
+  const codeValue = computed<string>(() => code.value.join(''));
 
   const modalConfig = computed<{
-    title: string
-    description: string
-    buttonText: string
+    title: string;
+    description: string;
+    buttonText: string;
   }>(() => {
     if (props.twoFactorEnabled) {
       return {
         title: 'Two-Factor Authentication Enabled',
         description: 'Two-factor authentication is now enabled. Scan the QR code or enter the setup key in your authenticator app.',
         buttonText: 'Close',
-      }
+      };
     }
 
     if (showVerificationStep.value) {
@@ -33,39 +33,39 @@
         title: 'Verify Authentication Code',
         description: 'Enter the 6-digit code from your authenticator app',
         buttonText: 'Continue',
-      }
+      };
     }
 
     return {
       title: 'Enable Two-Factor Authentication',
       description: 'To finish enabling two-factor authentication, scan the QR code or enter the setup key in your authenticator app',
       buttonText: 'Continue',
-    }
-  })
+    };
+  });
 
   function handleModalNextStep() {
     if (props.requiresConfirmation) {
-      showVerificationStep.value = true
+      showVerificationStep.value = true;
 
-      return
+      return;
     }
 
-    clearSetupData()
-    open.value = false
+    clearSetupData();
+    open.value = false;
   }
 
   function resetModalState() {
     if (props.twoFactorEnabled) {
-      clearSetupData()
+      clearSetupData();
     }
 
-    showVerificationStep.value = false
-    code.value = []
+    showVerificationStep.value = false;
+    code.value = [];
   }
 
   async function handleUpdateOpen() {
     if (!qrCodeSvg.value) {
-      await fetchSetupData()
+      await fetchSetupData();
     }
   }
 </script>
